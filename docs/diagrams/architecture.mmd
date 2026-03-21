@@ -1,0 +1,23 @@
+%% Mermaid architecture sketch for FPU
+flowchart LR
+    subgraph Frontend
+        FE[Input / Decode]
+    end
+    subgraph FPU_Pipeline
+        EXE[Execution]
+        MUL[MULT stage]
+        DIV[DIV stage]
+        FMA[FMA unit]
+    end
+    subgraph Backend
+        WB[Writeback]
+        CSR[Status/Control]
+    end
+
+    FE --> EXE
+    EXE --> MUL
+    EXE --> DIV
+    MUL --> WB
+    DIV --> WB
+    FMA --> WB
+    WB --> CSR
